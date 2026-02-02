@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  position: relative;
+  width: 90%;
+  max-width: 400px;
+}
+
+h1 {
+  color: #ff4d6d;
+  margin-bottom: 15px;
+  font-size: 1.8em;
+}
+
+p {
+  font-size: 1em;
+  margin-bottom: 20px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 1em;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  flex: 1 1 40%;
+  min-width: 100px;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+}
+
+#yesBtn:hover {
+  transform: scale(1.1);
+}
+
+#noBtn {
+  background: #ccc;
+  position: relative;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  color: #ff4d6d;
+  font-size: 25px;
+  animation: floatUp 2s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-100px) scale(1.5); }
+}
+
+iframe {
+  width: 100%;
+  max-width: 350px;
+  height: 80px;
+  border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>Siyamthanda 💕</h1>
+  <p>Will you be my Valentine?</p>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 🙃</button>
+  </div>
+
+  <div id="music" style="margin-top:20px;"></div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const card = document.getElementById("card");
+
+// Faster runaway No button
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 300 - 150;
+  const y = Math.random() * 300 - 150;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+// Confetti effect
+function createConfetti() {
+  for (let i = 0; i < 90; i++) {
+    const confetti = document.createElement("div");
+    confetti.style.position = "absolute";
+    confetti.style.width = "8px";
+    confetti.style.height = "8px";
+    confetti.style.background = `hsl(${Math.random() * 360}, 100%, 70%)`;
+    confetti.style.left = Math.random() * 100 + "%";
+    confetti.style.top = "-10px";
+    confetti.style.borderRadius = "50%";
+    confetti.style.opacity = "0.9";
+    confetti.style.animation = "fall 2.5s linear forwards";
+    document.body.appendChild(confetti);
+
+    setTimeout(() => confetti.remove(), 2500);
+  }
+}
+
+// Confetti animation style
+const style = document.createElement("style");
+style.innerHTML = `
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+`;
+document.head.appendChild(style);
+
+// YES button emotional message
+yesBtn.addEventListener("click", () => {
+  createConfetti();
+
+  card.innerHTML = `
+    <h1>Siyamthanda… 🥺❤️</h1>
+
+    <p style="font-size:17px; line-height:1.7; margin-top:15px;">
+      I want you to hear this straight from my heart.<br><br>
+
+      Choosing you is one of the best decisions I’ve ever made. Loving you feels
+      genuine, comforting, and deeply meaningful — like something I was meant to do 💞<br><br>
+
+      I’m truly grateful that we gave *us* a chance. What we share means more to me
+      than words can explain, and I never want to lose the bond we’ve built 💖<br><br>
+
+      I know I’m not perfect. I make mistakes sometimes, but my love for you never changes.
+      You have never been a burden — you are a blessing, and I treasure you more than you know 🥹✨<br><br>
+
+      I made this little page because I wanted to show you, in a creative way,
+      just how much you truly mean to me 💌<br><br>
+
+      <strong>I love you, Siyamthanda. Always. ❤️</strong>
+    </p>
+
+    <iframe style="margin-top:20px;" 
+      src="https://open.spotify.com/embed/track/00gec53aXVCqYMWbKFJHGg?utm_source=generator" 
+      frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen>
+    </iframe>
+  `;
+});
+</script>
+
+</body>
+</html>
